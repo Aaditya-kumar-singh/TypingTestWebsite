@@ -1,0 +1,527 @@
+/* Multiplayer Mode Styles */
+
+.multiplayer-root {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  color: var(--text-color);
+  animation: fadeIn 0.4s ease-out;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+/* Glassmorphism Container Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--box-shadow-lg);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+.lobby-header {
+  margin-bottom: 12px;
+}
+
+.lobby-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Room Code Card */
+.room-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  margin: 8px 0 12px;
+}
+
+.room-code {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--accent-color);
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  padding: 5px 10px;
+  color: #fff;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--border-radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--primary-color);
+  transform: scale(1.05);
+}
+
+/* Player List */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--spacing-sm);
+  margin: 12px 0;
+}
+
+.player-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform var(--transition-normal);
+}
+
+.player-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.player-avatar {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.player-name {
+  font-weight: 600;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.host-badge {
+  background: var(--accent-color);
+  color: #1a1a1a;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.status-badge.ready {
+  background: rgba(46, 204, 113, 0.2);
+  color: var(--secondary-color);
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status-badge.waiting {
+  background: rgba(241, 196, 15, 0.2);
+  color: #f1c40f;
+  border: 1px solid rgba(241, 196, 15, 0.4);
+}
+
+/* Setup Screen */
+.setup-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.setup-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.setup-input-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.setup-input-group input {
+  width: 100%;
+  padding: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border-color);
+  color: inherit;
+}
+
+.setup-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.setup-actions button {
+  flex: 1;
+}
+
+/* Countdown Overlay */
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-number {
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  animation: countdownPulse 1s ease-out infinite;
+}
+
+.countdown-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: var(--spacing-md);
+  letter-spacing: 2px;
+  color: white;
+}
+
+@keyframes countdownPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Racing Arena Track */
+.race-tracks-container {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-lg);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.race-track-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.track-player-info {
+  width: 120px;
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-line-wrapper {
+  flex: 1;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.track-progress-marker {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.marker-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 5px var(--primary-color));
+}
+
+.marker-wpm {
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Typing Arena */
+.typing-arena-card {
+  text-align: left;
+}
+
+.text-display {
+  font-size: var(--font-size-lg);
+  line-height: 2;
+  margin-bottom: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.03);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-display span {
+  transition: background-color var(--transition-fast);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-val {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-lbl {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Scoreboard */
+.scoreboard-podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-lg) 0 var(--spacing-xl);
+  height: 200px;
+}
+
+.podium-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 120px;
+}
+
+.podium-bar {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.podium-place.first .podium-bar {
+  height: 120px;
+  background: linear-gradient(to top, #f39c12, #f1c40f);
+  border: 1px solid #ffd700;
+}
+
+.podium-place.second .podium-bar {
+  height: 80px;
+  background: linear-gradient(to top, #7f8c8d, #bdc3c7);
+  border: 1px solid #dcdde1;
+}
+
+.podium-place.third .podium-bar {
+  height: 50px;
+  background: linear-gradient(to top, #d35400, #e67e22);
+  border: 1px solid #e17055;
+}
+
+.podium-name {
+  font-weight: bold;
+  margin-top: 10px;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-stats {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.scoreboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--spacing-xl);
+}
+
+.scoreboard-table th, .scoreboard-table td {
+  padding: var(--spacing-sm);
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scoreboard-table th {
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.scoreboard-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.lobby-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .glass-card {
+    padding: var(--spacing-lg);
+  }
+  .lobby-header h2 {
+    font-size: 1.6rem;
+  }
+  .room-code {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .race-track-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: var(--spacing-sm);
+  }
+  .track-player-info {
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .track-line-wrapper {
+    width: 100%;
+    height: 32px;
+  }
+  .marker-icon {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .multiplayer-root {
+    padding: var(--spacing-sm);
+  }
+  .glass-card {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+  }
+  .setup-actions {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  .setup-actions button {
+    width: 100%;
+  }
+  .lobby-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--spacing-sm);
+  }
+  .lobby-actions button {
+    width: 100%;
+  }
+  .countdown-number {
+    font-size: 5rem;
+  }
+  .countdown-text {
+    font-size: 1.1rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+  .stat-val {
+    font-size: 1.2rem;
+  }
+  .scoreboard-podium {
+    height: 140px;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+  }
+  .podium-place.first .podium-bar {
+    height: 80px;
+  }
+  .podium-place.second .podium-bar {
+    height: 55px;
+  }
+  .podium-place.third .podium-bar {
+    height: 35px;
+  }
+  .podium-name {
+    font-size: 0.8rem;
+    max-width: 80px;
+  }
+  .podium-stats {
+    font-size: 0.7rem;
+  }
+  .scoreboard-table th, .scoreboard-table td {
+    padding: var(--spacing-xs);
+    font-size: 0.8rem;
+  }
+}

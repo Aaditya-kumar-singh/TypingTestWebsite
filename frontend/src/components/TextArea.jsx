@@ -77,13 +77,14 @@ export default function ColorfulTyping() {
           {text.split("").map((char, index) => (
             <span
               key={index}
+              className={char === " " ? "space-char" : ""}
               style={{
                 color:
                   typedText[index] === char
                     ? "green"
                     : typedText[index]
                     ? "red"
-                    : "black",
+                    : "",
               }}
             >
               {char}

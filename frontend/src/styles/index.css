@@ -50,7 +50,8 @@
   --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html, body {
+html,
+body {
   height: 100%;
   overflow: hidden;
 }
@@ -78,18 +79,19 @@ code {
   flex: 1;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 120px);
+  height: calc(100vh - 60px);
   overflow: hidden;
   padding: var(--spacing-xs);
+  padding-top: 20px;
   gap: var(--spacing-xs);
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 /* Container */
 .container {
-  width: 90%;
-  max-width: 800px;
+  width: 95%;
+  max-width: 1200px;
   margin: 0 auto;
   padding: var(--spacing-xs);
   height: 90%;
@@ -99,12 +101,29 @@ code {
 }
 
 /* Typography */
-h1 { font-size: 1.5rem; }
-h2 { font-size: 1.25rem; }
-h3 { font-size: 1.1rem; }
-h4 { font-size: 1rem; }
-h5 { font-size: 0.9rem; }
-h6 { font-size: 0.8rem; }
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+h5 {
+  font-size: 0.9rem;
+}
+
+h6 {
+  font-size: 0.8rem;
+}
 
 /* Responsive Grid */
 .grid {
@@ -113,12 +132,22 @@ h6 { font-size: 0.8rem; }
   height: 100%;
 }
 
-.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 
 /* Form Elements */
-input, textarea, button {
+input,
+textarea,
+button {
   font-family: inherit;
   font-size: var(--font-size-sm);
   padding: var(--spacing-xs) var(--spacing-xs);
@@ -154,8 +183,13 @@ input, textarea, button {
     max-width: 100%;
   }
 
-  .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 480px) {
@@ -164,38 +198,91 @@ input, textarea, button {
     padding: var(--spacing-xs);
   }
 
-  .grid-cols-2, 
-  .grid-cols-3, 
-  .grid-cols-4 { 
-    grid-template-columns: 1fr; 
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
   }
 }
 
 /* Flex Utilities */
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.gap-sm { gap: var(--spacing-sm); }
-.gap-md { gap: var(--spacing-md); }
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
 
 /* Margin Utilities */
-.m-1 { margin: 0.25rem; }
-.m-2 { margin: 0.5rem; }
-.m-3 { margin: 0.75rem; }
-.m-4 { margin: 1rem; }
+.m-1 {
+  margin: 0.25rem;
+}
 
-.mt-sm { margin-top: var(--spacing-xs); }
-.mt-md { margin-top: var(--spacing-sm); }
-.mb-sm { margin-bottom: var(--spacing-xs); }
-.mb-md { margin-bottom: var(--spacing-sm); }
+.m-2 {
+  margin: 0.5rem;
+}
+
+.m-3 {
+  margin: 0.75rem;
+}
+
+.m-4 {
+  margin: 1rem;
+}
+
+.mt-sm {
+  margin-top: var(--spacing-xs);
+}
+
+.mt-md {
+  margin-top: var(--spacing-sm);
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-xs);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-sm);
+}
 
 /* Padding Utilities */
-.p-1 { padding: 0.25rem; }
-.p-2 { padding: 0.5rem; }
-.p-3 { padding: 0.75rem; }
-.p-4 { padding: 1rem; }
+.p-1 {
+  padding: 0.25rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
 
 /* Animations */
 @keyframes fadeIn {
@@ -203,6 +290,7 @@ input, textarea, button {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -225,12 +313,18 @@ input, textarea, button {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Form Elements */
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
@@ -253,24 +347,17 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Scrollbar */
+/* Hide Scrollbars Globally */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary-color);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #00acc1;
+  display: none;
+  /* Chrome/Safari/Opera */
 }
 
 /* Links */
@@ -360,12 +447,14 @@ a {
 /* Add this to your existing index.css */
 @media (max-width: 768px) {
   .main-content {
-    padding-top: 40px; /* Height of the navbar on mobile */
+    padding-top: 42px;
+    /* Height of the navbar on mobile */
   }
 }
 
 @media (max-width: 480px) {
   .main-content {
-    padding-top: 52px; /* Height of the navbar on small mobile */
+    padding-top: 38px;
+    /* Height of the navbar on small mobile */
   }
-} 
+}

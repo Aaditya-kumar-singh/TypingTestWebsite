@@ -124,8 +124,8 @@ export default function Keyboard() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
     >
-      {keys.map((key) => (
-        <div key={key} className={`key key-${key} ${activeKeys.has(key) ? "active" : ""}`}>
+      {keys.map((key, index) => (
+        <div key={`${key}-${index}`} className={`key key-${key} ${activeKeys.has(key) ? "active" : ""}`}>
           {key}
         </div>
       ))}

@@ -92,7 +92,7 @@ function App() {
             />
             
             {/* Multiplayer with Nested Routes */}
-            <Route path="/multiplayer/*" element={<Multiplayer />} />
+            <Route path="/multiplayer/*" element={<Multiplayer user={user} />} />
           </Routes>
         </main>
       </div>
