@@ -1,60 +1,70 @@
-
-
 .keyboard {
-  width: auto;
-  max-width: 70px;
-  height: auto;
-  max-height: 350px;
-  background-color: black;
-  padding: 10px;
-  border-radius: 20px;
-}
+  background-color: rgba(15, 20, 30, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-lg);
+  transition: box-shadow var(--transition);
 
+  &.dragging {
+    box-shadow: 0 30px 70px rgba(0, 188, 212, 0.25);
+  }
 
+  .key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm);
+    transition: all 120ms var(--ease);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 4px rgba(0, 0, 0, 0.2);
 
-.key {
-  padding: 13px 7px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: white;
-  background: var(--key-bg);
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  user-select: none;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
 
-.key:active,
-.key.active {
-  background: var(--accent-color);
-  color: var(--keyboard-bg);
-  transform: translateY(2px);
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-}
+    &.active {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(0.92) translateY(1px);
+      border-color: var(--primary);
+      box-shadow: 0 0 16px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
 
-.key-Backspace,
-.key-Enter {
-  grid-column: span 2;
-  background: #444;
-}
+    /* Column spans for special keys */
+    &.key-Backspace, &.key-Enter {
+      grid-column: span 2;
+      background: rgba(255, 255, 255, 0.1);
+    }
 
-.key-Space {
-  grid-column: span 6;
-  background: #444;
+    &.key-Space {
+      grid-column: span 6;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Color coding for modifiers */
+    &.key-Shift, &.key-Ctrl, &.key-Alt, &.key-Win, &.key-CapsLock, &.key-Tab, &.key-Escape {
+      background: rgba(0, 188, 212, 0.08);
+      color: var(--primary);
+      border-color: rgba(0, 188, 212, 0.1);
+    }
+  }
 }
 
 @media (max-width: 768px) {
   .keyboard {
-    transform: scale(0.8);
-    transform-origin: center;
-  }
-
-  .key {
-    padding: 9px 4px;
-    font-size: 13px;
+    transform: scale(0.7) !important;
+    
+    .key {
+      padding: 8px 2px;
+      font-size: 10px;
+    }
   }
 }
